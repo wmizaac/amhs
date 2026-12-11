@@ -20,7 +20,7 @@ const navigation: readonly NavigationItem[] = [
   { label: "Admission", links: [["Admission overview", "/admission"], ["Fees structure", "/fees"], ["School uniform", "/uniform"], ["Apply now", "/apply-now"]] },
   { label: "Our approach", links: [["Our approach overview", "/our-approach"], ["Project-based learning", "/project-based-learning"], ["School Exchange Programme", "/school-exchange-programmes"], ["Arts & Culture", "/arts-and-culture"], ["Brass Band Club (BBC)", "/brass-band-club"], ["Games & sports", "/games-and-sport"], ["Talent development", "/talent-development"], ["Associations & clubs", "/associations-and-clubs"]] },
   { label: "Student Life", links: [["Student Life overview", "/students-life"], ["Clubs and Societies", "/associations-and-clubs"], ["Religious Fellowships", "/student-life/religious-fellowships"]] },
-  { label: "Get involved", links: [["Get involved overview", "/get-involved"], ["Careers & Job Opportunities", "/get-involved/careers"], ["Donate", "/donate"], ["Sponsor a child", "/sponsor-a-child"], ["School Exchange Programme", "/school-exchange-programmes"]] },
+  { label: "Get involved", links: [["Get involved overview", "/get-involved"], ["Careers & Job Opportunities", "/get-involved/careers"], ["School Practice & Internships", "/get-involved/school-practice-internships"], ["Donate", "/donate"], ["Sponsor a child", "/sponsor-a-child"], ["School Exchange Programme", "/school-exchange-programmes"]] },
   { label: "News and Events", href: "/news-and-events" },
   { label: "Contact Us", href: "/contact-us" },
 ] as const;
@@ -45,7 +45,7 @@ export function Header() {
       <button className="menu-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle navigation"><i /><i /><i /></button>
       <nav className={`main-nav ${open ? "is-open" : ""}`} aria-label="Primary navigation">
         {navigation.map((item) => item.href ? <Link className={path === item.href ? "active" : ""} aria-current={path === item.href ? "page" : undefined} href={item.href} key={item.label} onClick={closeAll}>{item.label}</Link> :
-          <div className={`nav-menu ${openMenu === item.label ? "is-open" : ""}`} key={item.label}><button type="button" aria-expanded={openMenu === item.label} onClick={() => setOpenMenu(openMenu === item.label ? null : item.label)} className={item.links!.some(([, href]) => path === href) ? "active" : ""}>{item.label}</button><div className="dropdown">{item.links!.map(([name, href]) => <Link href={href} key={href} onClick={closeAll}>{name}</Link>)}</div></div>)}
+          <div className={`nav-menu ${openMenu === item.label ? "is-open" : ""}`} key={item.label}><button type="button" aria-expanded={openMenu === item.label} onClick={() => setOpenMenu(openMenu === item.label ? null : item.label)} className={item.links!.some(([, href]) => path === href) ? "active" : ""}>{item.label}</button><div className="dropdown">{item.links!.map(([name, href]) => <Link href={href} key={href} aria-current={path === href ? "page" : undefined} onClick={closeAll}>{name}</Link>)}</div></div>)}
         <Link href={DONATION_URL} className="nav-donate" aria-current={path === DONATION_URL ? "page" : undefined} onClick={closeAll}>Donate</Link>
       </nav>
       <Link href="/apply-now" className="header-apply">Apply now <span>↗</span></Link>

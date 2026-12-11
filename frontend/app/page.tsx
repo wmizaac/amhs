@@ -195,6 +195,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="container" style={{ paddingTop: "56px", paddingBottom: "56px" }}><p className="eyebrow"><span /> Learn with AMHS</p><h2>Build Your Professional Experience With AMHS</h2><p>Are you a student teacher or an aspiring professional seeking practical experience? Explore our school practice and internship opportunities. Applications are accepted throughout the year.</p><Link className="button button-navy" href="/get-involved/school-practice-internships">Explore School Practice &amp; Internships <Arrow /></Link></section>
+
       <section className="support-strip"><div className="container"><div><p className="eyebrow eyebrow-light"><span /> A shared future</p><h2>Support a student.<br /><em>Transform a future.</em></h2></div><div className="support-copy"><p>Some capable young people face significant financial and social barriers to secondary education.</p><p>AMHS seeks to ensure that vulnerability does not automatically end a learner&apos;s educational journey. The school&apos;s inclusive approach includes consideration of bursary support based on individual socio-economic circumstances.</p><p>Through sponsorships, donations and partnerships, individuals and organisations can help us expand educational opportunities and strengthen the learning environment.</p></div><div className="support-actions"><Link className="button button-gold" href="/sponsor-a-child">Sponsor a Child <Arrow /></Link><Link className="button button-outline-light" href={DONATION_URL}>Support AMHS <Arrow /></Link></div></div></section>
     </>
   );
