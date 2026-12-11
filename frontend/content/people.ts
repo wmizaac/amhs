@@ -42,13 +42,6 @@ export const peopleProfiles: Record<"team" | "staff", Profile[]> = {
       "image": "/people/staff/kyamanywa-patrick.jpg"
     },
     {
-      "initials": "KC",
-      "name": "Christine Kamusiime",
-      "role": "History/CRE Teacher",
-      "bio": "Teaches History and Christian Religious Education at Asaba Memorial High School.",
-      "image": "/people/staff/kamusiime-christine.jpg"
-    },
-    {
       "initials": "KI",
       "name": "Kamatari Issa",
       "role": "Director of Studies",
